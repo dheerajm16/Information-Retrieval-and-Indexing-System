@@ -1,0 +1,27 @@
+[
+    {"id": 1, "query": "govern", "type": "single_high", "purpose": "Test baseline lookup speed on the longest lists (index head)."},
+    {"id": 2, "query": "compani", "type": "single_high", "purpose": "Test baseline lookup speed on a long posting list."},
+    {"id": 3, "query": "histori", "type": "single_med_high", "purpose": "Test baseline lookup speed on a medium-long list."},
+    
+    {"id": 4, "query": "pterodactil", "type": "single_rare", "purpose": "Test dictionary lookup and retrieval efficiency for a term in the index tail."},
+    {"id": 5, "query": "aerodynam", "type": "single_rare", "purpose": "Test retrieval speed for a low-frequency technical term."},
+    
+    {"id": 6, "query": "elect AND presid", "type": "boolean_and_med", "purpose": "Intersection of two medium-sized lists. Ideal for testing Skip Pointer (i=1) gains."},
+    {"id": 7, "query": "develop AND economi", "type": "boolean_and_high", "purpose": "Intersection of two large lists. Stresses merging efficiency."},
+    {"id": 8, "query": "school AND budget", "type": "boolean_and_low", "purpose": "Intersection of two small lists. Tests baseline merge overhead."},
+    
+    {"id": 9, "query": "democrat OR republican", "type": "boolean_or", "purpose": "Union of two large political terms. Stresses union algorithm efficiency."},
+    {"id": 10, "query": "virus OR pandem", "type": "boolean_or", "purpose": "Union of two related terms."},
+    
+    {"id": 11, "query": "artifici NOT intellig", "type": "boolean_not_high", "purpose": "Tests complement computation and subsequent intersection (Artifici AND NOT Intellig)."},
+    {"id": 12, "query": "ukrain NOT war", "type": "boolean_not_med", "purpose": "Tests filtering irrelevant results efficiently."},
+    
+    {"id": 13, "query": "\"financi crisi\"", "type": "phrase", "purpose": "Validates positional index (x=1) correctness and cost of checking positions."},
+    {"id": 14, "query": "\"social media\"", "type": "phrase", "purpose": "Validates positional index for common two-word phrases."},
+    {"id": 15, "query": "\"human right activ\"", "type": "phrase_three", "purpose": "Tests three-term sequence matching in the positional index."},
+
+    {"id": 16, "query": "(climat OR global) AND chang", "type": "complex_grouping", "purpose": "Tests correct handling of precedence and parentheses for ranking (Metric D)."},
+    {"id": 17, "query": "(russia OR china) AND (trade NOT war)", "type": "complex_filter", "purpose": "Tests nested Boolean logic and filtering. Stresses query processing."},
+    {"id": 18, "query": "python program", "type": "ranking_focus", "purpose": "Terms highly relevant to document content. Used primarily for Metric D (NDCG/Precision)."}
+
+]
